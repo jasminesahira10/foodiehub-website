@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FoodieHub | Veg Fast Food, South Indian and Desserts in Muthupet</title>
+<meta name="description" content="Pure veg pizza, burgers, South Indian food, desserts and shakes. Home delivery in Muthupet. See our menu, visit us, or order on WhatsApp.">
+<meta property="og:title" content="FoodieHub | Pure Veg Food">
+<meta property="og:description" content="Pure veg food. Order on WhatsApp.">
+<meta property="og:image" content="images/menu/paneer-pizza.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=DM+Sans:wght@400;500;700&display=swap">
+<style>
+:root{
+  --orange:#ff6a1a;
+  --orange-dark:#d94f08;
+  --peach:#fff1e6;
+  --white:#ffffff;
+  --ink:#1f1a16;
+  --muted:#6b625b;
+  --line:#f0e2d6;
+  --radius:18px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{font-family:'DM Sans',system-ui,sans-serif;color:var(--ink);background:var(--white);line-height:1.65;font-size:1.05rem}
+h1,h2,h3{font-family:'Bricolage Grotesque',Georgia,sans-serif;line-height:1.1;letter-spacing:-.02em}
+a{color:inherit}
+img{max-width:100%;display:block}
+:focus-visible{outline:3px solid var(--orange);outline-offset:3px}
+.wrap{max-width:1100px;margin:0 auto;padding:0 22px}
+.skip{position:absolute;left:-999px;top:8px;background:var(--ink);color:#fff;padding:8px 14px;border-radius:8px;z-index:99}
+.skip:focus{left:8px}
+
+/* Photo slots: gradient shows if the image file is missing */
+.ph{background-color:#ffd7bd;background-image:linear-gradient(135deg,#ffd7bd,#ffb98a);background-size:cover;background-position:center}
+
+/* Header */
+header{position:sticky;top:0;z-index:30;background:rgba(255,255,255,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;justify-content:space-between;height:68px}
+.logo{font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:1.4rem;text-decoration:none;color:var(--orange)}
+nav ul{display:flex;gap:28px;list-style:none;align-items:center}
+nav a{text-decoration:none;font-weight:500}
+nav a:hover{color:var(--orange)}
+.btn{display:inline-block;padding:13px 26px;border-radius:999px;font-weight:700;text-decoration:none;border:2px solid transparent;transition:transform .15s,background .15s;cursor:pointer;font-family:inherit;font-size:1rem}
+.btn:hover{transform:translateY(-2px)}
+.btn-primary{background:var(--orange);color:#fff}
+.btn-primary:hover{background:var(--orange-dark)}
+.btn-outline{border-color:var(--ink);color:var(--ink);background:transparent}
+.btn-outline:hover{background:var(--ink);color:#fff}
+.nav-cta{padding:9px 20px}
+.burger{display:none;background:none;border:0;font-size:1.7rem;cursor:pointer;color:var(--ink)}
+@media(max-width:780px){
+  .burger{display:block}
+  nav ul{position:absolute;top:68px;left:0;right:0;background:#fff;flex-direction:column;padding:20px 22px 26px;gap:18px;border-bottom:1px solid var(--line);display:none;align-items:flex-start}
+  nav ul.open{display:flex}
+}
+
+/* Hero */
+.hero{padding:56px 0 72px;background:linear-gradient(180deg,var(--peach),#fff)}
+.hero .wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:48px;align-items:center}
+.hero h1{font-size:clamp(2.5rem,6vw,4.4rem);font-weight:800}
+.hero h1 span{color:var(--orange)}
+.hero p.lead{margin:20px 0 30px;max-width:44ch;color:var(--muted);font-size:1.15rem}
+.hero .actions{display:flex;flex-wrap:wrap;gap:12px}
+.hero-photo{aspect-ratio:4/5;border-radius:240px 240px var(--radius) var(--radius);box-shadow:0 30px 60px -25px rgba(217,79,8,.45)}
+.facts{display:flex;gap:28px;margin-top:34px;flex-wrap:wrap}
+.facts b{display:block;font-family:'Bricolage Grotesque',sans-serif;font-size:1.6rem}
+.facts span{color:var(--muted);font-size:.92rem}
+@media(max-width:820px){
+  .hero .wrap{grid-template-columns:1fr}
+  .hero-photo{aspect-ratio:4/3;border-radius:var(--radius);order:-1}
+}
+
+section{padding:78px 0}
+.head{max-width:620px;margin-bottom:38px}
+.head h2{font-size:clamp(1.9rem,4.5vw,2.8rem);font-weight:800}
+.head p{color:var(--muted);margin-top:10px}
+
+/* Specials */
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:24px}
+.card{border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;background:#fff;transition:box-shadow .2s,transform .2s}
+.card:hover{box-shadow:0 18px 40px -22px rgba(31,26,22,.35);transform:translateY(-4px)}
+.card .ph{aspect-ratio:4/3}
+.card .body{padding:18px 20px 22px}
+.card h3{font-size:1.25rem;display:flex;justify-content:space-between;gap:10px}
+.card h3 em{font-style:normal;color:var(--orange)}
+.card p{color:var(--muted);font-size:.97rem;margin-top:6px}
+
+/* Menu */
+.menu{background:var(--peach)}
+.tabs{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:28px}
+.tab{padding:10px 22px;border-radius:999px;border:1.5px solid var(--orange);background:transparent;color:var(--orange-dark);font-weight:700;cursor:pointer;font-family:inherit;font-size:1rem}
+.tab[aria-selected="true"]{background:var(--orange);color:#fff}
+.panel{display:none;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:6px 48px}
+.panel.show{display:grid}
+.dish{display:flex;justify-content:space-between;gap:16px;padding:14px 0;border-bottom:1px dashed #e8c9b2}
+.dish b{display:block}
+.dish small{color:var(--muted);font-size:.92rem}
+.dish .price{font-weight:700;color:var(--orange-dark);white-space:nowrap}
+.veg{display:inline-block;width:12px;height:12px;border:1.5px solid #1a8a3c;margin-right:8px;position:relative;vertical-align:middle}
+.veg::after{content:"";position:absolute;inset:2px;background:#1a8a3c;border-radius:50%}
+.nonveg{border-color:#b3261e}.nonveg::after{background:#b3261e}
+
+/* About */
+.about .wrap{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+.about .ph{aspect-ratio:1/1;border-radius:var(--radius)}
+.about p{color:var(--muted);margin-bottom:14px;max-width:52ch}
+@media(max-width:820px){.about .wrap{grid-template-columns:1fr}}
+
+/* Gallery */
+.gallery{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:170px;gap:14px}
+.gallery .ph{border-radius:14px}
+.gallery .wide{grid-column:span 2}
+.gallery .tall{grid-row:span 2}
+@media(max-width:700px){.gallery{grid-template-columns:repeat(2,1fr);grid-auto-rows:140px}}
+
+/* Reviews */
+.reviews{background:var(--ink);color:#fff}
+.reviews .head p{color:#cfc5bc}
+.quotes{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:22px}
+.quote{background:#2a241f;border-radius:var(--radius);padding:26px}
+.quote .stars{color:#ffb020;letter-spacing:2px;margin-bottom:10px}
+.quote p{color:#eee4da}
+.quote footer{margin-top:14px;font-weight:700;color:var(--orange)}
+
+/* Visit */
+.visit-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:32px}
+.visit-grid h3{font-size:1.2rem;margin:0 0 6px}
+.visit-grid .block{margin-bottom:24px}
+.hours{width:100%;border-collapse:collapse}
+.hours td{padding:6px 0;border-bottom:1px solid var(--line)}
+.hours td:last-child{text-align:right;font-weight:500}
+.map{width:100%;height:100%;min-height:340px;border:0;border-radius:var(--radius);background:var(--peach)}
+@media(max-width:820px){.visit-grid{grid-template-columns:1fr}}
+
+/* CTA band */
+.band{background:var(--orange);color:#fff;text-align:center;padding:60px 0}
+.band h2{font-size:clamp(1.8rem,4.5vw,2.6rem);margin-bottom:10px}
+.band .btn{background:#fff;color:var(--orange-dark);margin-top:18px}
+
+footer.site{background:#15110e;color:#bdb2a8;padding:32px 0;font-size:.95rem}
+footer.site .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+
+.wa{position:fixed;right:16px;bottom:16px;z-index:40;background:#25d366;color:#fff;padding:13px 20px;border-radius:999px;font-weight:700;text-decoration:none;box-shadow:0 8px 22px rgba(0,0,0,.25)}
+
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+
+/* Menu items with photos */
+.dish{align-items:center;gap:14px}
+.dish .thumb{flex:0 0 84px;height:84px;border-radius:14px;background-color:#ffd7bd;background-size:cover;background-position:center}
+.dish .info{flex:1;min-width:0}
+.dish .info b{font-size:1.02rem}
+</style>
+</head>
+<body>
+<a class="skip" href="#menu">Skip to menu</a>
+
+<header>
+  <div class="wrap bar">
+    <a class="logo" href="#top">FoodieHub</a>
+    <button class="burger" aria-label="Open menu" aria-expanded="false" id="burger">&#9776;</button>
+    <nav aria-label="Main">
+      <ul id="navlist">
+        <li><a href="#menu">Menu</a></li>
+        <li><a href="#about">Our story</a></li>
+        <li><a href="#gallery">Gallery</a></li>
+        <li><a href="#visit">Contact</a></li>
+        <li><a class="btn btn-primary nav-cta" href="https://wa.me/918870737856?text=Hi%2C%20I%20want%20to%20order">Order now</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <div class="hero">
+    <div class="wrap">
+      <div>
+        <h1>Fresh, tasty and <span>100% veg</span>.</h1>
+        <p class="lead">Pizza, burgers, pasta, South Indian favourites, desserts and shakes. Home delivery within 20 km of Muthupet. Order on WhatsApp.</p>
+        <div class="actions">
+          <a class="btn btn-primary" href="https://wa.me/918870737856?text=Hi%2C%20I%20want%20to%20order">Order on WhatsApp</a>
+          <a class="btn btn-outline" href="#menu">View menu</a>
+        </div>
+        <div class="facts">
+          <div><b>100% Veg</b><span>Pure vegetarian menu</span></div>
+          <div><b>25+ dishes</b><span>Fast food to desserts</span></div>
+          <div><b>20 km</b><span>Home delivery range</span></div>
+        </div>
+      </div>
+      <div class="hero-photo ph" role="img" aria-label="Signature dish at FoodieHub" style="background-image:url('images/menu/paneer-pizza.jpg'),linear-gradient(135deg,#ffd7bd,#ffb98a)"></div>
+    </div>
+  </div>
+
+  <section id="specials">
+    <div class="wrap">
+      <div class="head">
+        <h2>Customer favourites</h2>
+        <p>The dishes people come back for.</p>
+      </div>
+      <div class="cards">
+        <article class="card"><div class="ph" role="img" aria-label="Paneer pizza" style="background-image:url('images/menu/paneer-pizza.jpg'),linear-gradient(135deg,#ffd7bd,#ffb98a)"></div><div class="body"><h3>Paneer Pizza <em>₹220</em></h3><p>Loaded with paneer, veggies and melted cheese.</p></div></article>
+        <article class="card"><div class="ph" role="img" aria-label="Masala dosa" style="background-image:url('images/menu/masala-dosa.jpg'),linear-gradient(135deg,#ffd7bd,#ffb98a)"></div><div class="body"><h3>Masala Dosa <em>₹90</em></h3><p>Crisp golden dosa with soft potato masala.</p></div></article>
+        <article class="card"><div class="ph" role="img" aria-label="Chocolate lava cake" style="background-image:url('images/menu/chocolate-lava-cake.jpg'),linear-gradient(135deg,#ffd7bd,#ffb98a)"></div><div class="body"><h3>Chocolate Lava Cake <em>₹500</em></h3><p>Warm, gooey centre. Best with a cold shake.</p></div></article>
+      </div>
+    </div>
+  </section>
+
+  <section id="menu" class="menu">
+    <div class="wrap">
+      <div class="head">
+        <h2>Our menu</h2>
+        <p>Pure vegetarian. Home delivery only. Prices include tax.</p>
+      </div>
+      <div class="tabs" role="tablist" aria-label="Menu categories" id="tabs"></div>
+      <div class="panel show" id="panel" role="tabpanel"></div>
+    </div>
+  </section>
+
+  <section id="about" class="about">
+    <div class="wrap">
+      <div class="ph" role="img" aria-label="Our kitchen" style="background-image:url('images/about.png'),linear-gradient(135deg,#ffd7bd,#ffb98a)"></div>
+      <div>
+        <div class="head" style="margin-bottom:18px"><h2>Our story</h2></div>
+        <p>FoodieHub opened on 9 December 2026 in Azath Nagar, Muthupet. It was started by Ahamed, with a love for South Indian food.</p>
+        <p>We cook fresh, keep the menu 100% veg, and deliver it hot to your door.</p>
+        <a class="btn btn-primary" href="#visit">Delivery details</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="gallery" style="padding-top:0">
+    <div class="wrap">
+      <div class="head"><h2>From our kitchen</h2></div>
+      <div class="gallery">
+        <div class="ph wide tall" role="img" aria-label="Food photo 1" style="background-image:url('images/menu/veg-burger.jpg'),linear-gradient(135deg,#ffd7bd,#ffb98a)"></div>
+        <div class="ph" role="img" aria-label="Food photo 2" style="background-image:url('images/menu/white-sauce-pasta.jpg'),linear-gradient(135deg,#ffd7bd,#ffb98a)"></div>
+        <div class="ph" role="img" aria-label="Food photo 3" style="background-image:url('images/menu/veg-momos.jpg'),linear-gradient(135deg,#ffd7bd,#ffb98a)"></div>
+        <div class="ph wide" role="img" aria-label="Food photo 4" style="background-image:url('images/menu/oreo-milkshake.jpg'),linear-gradient(135deg,#ffd7bd,#ffb98a)"></div>
+        <div class="ph" role="img" aria-label="Food photo 5" style="background-image:url('images/menu/chocolate-brownie.jpg'),linear-gradient(135deg,#ffd7bd,#ffb98a)"></div>
+        <div class="ph" role="img" aria-label="Food photo 6" style="background-image:url('images/menu/blue-mojito.jpg'),linear-gradient(135deg,#ffd7bd,#ffb98a)"></div>
+      </div>
+    </div>
+  </section>
+
+  
+
+  <section id="visit">
+    <div class="wrap">
+      <div class="head"><h2>Contact and delivery</h2><p>We deliver to your home. Message us your order and we confirm on WhatsApp.</p></div>
+      <div class="visit-grid">
+        <div>
+          <div class="block"><h3>Home delivery</h3><p>Free delivery area: within 20 km of Muthupet.</p></div>
+          <div class="block"><h3>Kitchen address</h3><p>Azath Nagar, Muthupet,<br>Tamil Nadu 614704</p></div>
+        </div>
+        <div>
+          <div class="block"><h3>Order timings</h3>
+            <table class="hours"><tbody>
+              <tr><td>Monday to Saturday</td><td>10:00 am to 10:00 pm</td></tr>
+              <tr><td>Sunday</td><td>10:00 am to 6:00 pm</td></tr>
+            </tbody></table>
+          </div>
+        </div>
+        <div>
+          <div class="block"><h3>Phone and WhatsApp</h3><p><a href="tel:+918870737856">+91 88707 37856</a></p></div>
+          <a class="btn btn-primary" href="tel:+918870737856">Call now</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="band">
+    <div class="wrap">
+      <h2>Hungry? Order in 30 seconds.</h2>
+      <p>Message us on WhatsApp with your order. We confirm it right away.</p>
+      <a class="btn" href="https://wa.me/918870737856?text=Hi%2C%20I%20want%20to%20order">Order on WhatsApp</a>
+    </div>
+  </div>
+</main>
+
+<footer class="site">
+  <div class="wrap"><span>© 2026 FoodieHub. All rights reserved.</span><span>Made with care in Muthupet</span></div>
+</footer>
+
+<a class="wa" href="https://wa.me/918870737856?text=Hi%2C%20I%20want%20to%20order" aria-label="Order on WhatsApp">WhatsApp</a>
+
+<script>
+// Mobile menu
+const burger=document.getElementById('burger'),list=document.getElementById('navlist');
+burger.addEventListener('click',()=>{const o=list.classList.toggle('open');burger.setAttribute('aria-expanded',o)});
+list.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{list.classList.remove('open');burger.setAttribute('aria-expanded',false)}));
+// ===== MENU DATA: edit here. Add a price like price:"₹120" to show it. =====
+const MENU={
+  "Fast Food":[
+    {n:"Paneer Pizza",price:"₹220"},{n:"Veg Burger",price:"₹90"},
+    {n:"French Fries",price:"₹150"},{n:"Peri Peri Fries",price:"₹200"},
+    {n:"Cheese Sandwich",price:"₹150"},{n:"White Sauce Pasta",price:"₹300"},
+    {n:"Red Sauce Pasta",price:"₹300"},{n:"Veg Momos",price:"₹150"},
+    {n:"Paneer Roll",price:"₹200"}
+  ],
+  "South Indian & Indian":[
+    {n:"Masala Dosa",price:"₹90"},{n:"Ghee Roast",price:"₹80"},
+    {n:"Parotta with Salna",price:"₹40"},{n:"Paneer Butter Masala",price:"₹250"},
+    {n:"Chole Bhature",price:"₹300"}
+  ],
+  "Desserts":[
+    {n:"Chocolate Brownie",price:"₹400"},{n:"Chocolate Lava Cake",price:"₹500"},
+    {n:"Red Velvet Cake",price:"₹450"},{n:"Oreo Milkshake",price:"₹150"},
+    {n:"Gulab Jamun",price:"₹150"}
+  ],
+  "Drinks":[
+    {n:"Oreo Milkshake",price:"₹150"},{n:"Chocolate Milkshake",price:"₹130"},
+    {n:"Cold Coffee",price:"₹120"},{n:"Rose Milk",price:"₹80"},
+    {n:"Badam Milk",price:"₹100"},{n:"Fresh Lime Soda",price:"₹80"},
+    {n:"Mango Smoothie",price:"₹140"},{n:"Strawberry Milkshake",price:"₹120"},
+    {n:"Watermelon Juice",price:"₹90"},{n:"Blue Mojito",price:"₹90"}
+  ]
+};
+const tabs=document.getElementById('tabs'),panel=document.getElementById('panel');
+const slug=n=>n.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+function show(cat){
+  tabs.querySelectorAll('.tab').forEach(t=>t.setAttribute('aria-selected',t.dataset.c===cat));
+  panel.innerHTML=MENU[cat].map(d=>
+    '<div class="dish"><div class="thumb" role="img" aria-label="'+d.n+'" style="background-image:url(images/menu/'+slug(d.n)+'.jpg),linear-gradient(135deg,#ffd7bd,#ffb98a)"></div>'+
+    '<div class="info"><b><i class="veg"></i>'+d.n+'</b>'+(d.d?'<small>'+d.d+'</small>':'')+'</div>'+
+    (d.price?'<span class="price">'+d.price+'</span>':'')+'</div>'
+  ).join('');
+}
+Object.keys(MENU).forEach((c,i)=>{
+  const b=document.createElement('button');
+  b.className='tab';b.setAttribute('role','tab');b.dataset.c=c;b.textContent=c;
+  b.addEventListener('click',()=>show(c));tabs.appendChild(b);
+});
+show(Object.keys(MENU)[0]);
+</script>
+</body>
+</html>
